@@ -4,7 +4,7 @@ Standalone ComfyUI package containing **Magik Play Sound**, **Magik Notification
 
 ## Installation
 
-Extract `Magik_Alert` into `ComfyUI/custom_nodes/`, restart ComfyUI, and refresh the browser. Keep the original pysssss nodes if existing workflows need them; these nodes have separate identifiers.
+Extract `comfyui-magik-alert` into `ComfyUI/custom_nodes/`, restart ComfyUI, and refresh the browser. Keep the original pysssss nodes if existing workflows need them; these nodes have separate identifiers.
 
 ## Use
 
@@ -22,8 +22,8 @@ Sound volume is 0–1. The default `notify.mp3` is bundled. Put additional sound
 
 Uses ComfyUI API events (`executed`, `execution_start`, `execution_success`, `execution_error`, `execution_interrupted`, `status`, `reconnecting`), without polling or a fixed queue timeout. Requires a ComfyUI version that emits `execution_success`. Settings come from the actual backend execution, so subsequent widget edits do not change an armed alert. Unique event tokens suppress duplicate deliveries. Reconnection clears pending state to avoid stale alerts.
 
-The browser must stay open and connected. Sound may require a user interaction or site autoplay permission. Notifications depend on browser/site permission, a supported secure context (localhost or HTTPS), and desktop notification settings. Each connected browser receiving these events can alert independently. These are browser alerts, not a headless desktop service. They do not notify about errors as a separate feature. Subgraph display IDs may have limited per-node status feedback depending on frontend mapping.
+The browser must stay open and connected. Sound may require a user interaction or site autoplay permission. Notifications depend on browser/site permission, a supported secure context (localhost or HTTPS), and desktop notification settings. ComfyUI 0.48.2 sends execution events only to the browser that submitted the prompt, so alerts fire only there; other connected browsers receive nothing. These are browser alerts, not a headless desktop service. They do not notify about errors as a separate feature. Subgraph display IDs may have limited per-node status feedback depending on frontend mapping.
 
-Pure backend and queue-state tests are included in the ZIP's `tests` directory; run from the extracted archive root with `python tests/backend.py` and `node tests/alerts.mjs`. Live browser/ComfyUI integration has not been tested here.
+Pure backend and queue-state tests are included in the ZIP's `tests` directory; run from the extracted archive root with `python comfyui-magik-alert/tests/backend.py` and `node comfyui-magik-alert/tests/alerts.mjs`. Live browser/ComfyUI integration has not been tested here.
 
 The bundled sound was supplied by the user from ComfyUI-Custom-Scripts. Retain upstream licensing requirements when redistributing that asset. The node implementation is newly written.

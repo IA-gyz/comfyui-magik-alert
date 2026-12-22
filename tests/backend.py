@@ -1,6 +1,6 @@
 import importlib.util
 import math
-spec=importlib.util.spec_from_file_location('alerts','Magik_Alert/magik_alert.py')
+spec=importlib.util.spec_from_file_location('alerts','comfyui-magik-alert/magik_alert.py')
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 data=[object(),object()]
 a=m.MagikPlaySound().execute(data,['on empty queue'],[0.5],['notify.mp3'])

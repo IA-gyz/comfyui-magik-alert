@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const source = await readFile('Magik_Alert/js/alert_state.js', 'utf8');
+const source = await readFile('comfyui-magik-alert/js/alert_state.js', 'utf8');
 const {AlertState} = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
 let calls=[]; const s=new AlertState((...x)=>calls.push(x));
 const payload=(id,mode='on empty queue')=>({event_id:id,mode});
